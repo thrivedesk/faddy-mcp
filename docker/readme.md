@@ -1,1 +1,1 @@
-Docs: https://github.com/converslabs/faddy-mcp
+Docs: https://github.com/thrivedesk/faddy-mcp

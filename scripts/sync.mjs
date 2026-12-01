@@ -15,7 +15,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SERVER_DIR = resolve(ROOT, '../mcp-server');
 
 /** The public repo, under the ConversLabs GitHub organisation. */
-export const REPO_URL = 'https://github.com/converslabs/faddy-mcp';
+export const REPO_URL = 'https://github.com/thrivedesk/faddy-mcp';
 export const SERVER_URL = 'https://mcp.faddy.app/mcp';
 export const HOMEPAGE = 'https://faddy.app';
 export const SUPPORT_URL = 'https://faddy.app/help/';
