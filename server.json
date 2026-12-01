@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.faddy/mcp",
+  "title": "Faddy",
+  "description": "Create, edit and publish Faddy forms, surveys and quizzes, and read their responses.",
+  "version": "0.2.0",
+  "websiteUrl": "https://faddy.app",
+  "icons": [
+    {
+      "src": "https://console.faddy.app/brand/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.faddy.app/mcp"
+    }
+  ]
+}

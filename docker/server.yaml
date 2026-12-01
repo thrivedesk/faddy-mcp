@@ -1,0 +1,23 @@
+---
+name: faddy
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: productivity
+  tags:
+    - productivity
+    - forms
+    - surveys
+    - remote
+about:
+  title: Faddy
+  description: "Create, edit and publish Faddy forms, surveys and quizzes, and read their responses."
+  icon: https://console.faddy.app/brand/icon-512.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.faddy.app/mcp
+oauth:
+  - provider: faddy
+    secret: faddy.personal_access_token
+    env: FADDY_PERSONAL_ACCESS_TOKEN

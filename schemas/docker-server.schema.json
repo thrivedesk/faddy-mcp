@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Written here: docker/mcp-registry publishes no JSON schema. Remote-server fields from its CONTRIBUTING.md and servers/linear/server.yaml (checked 2026-11-30).",
+  "title": "docker/mcp-registry server.yaml (remote server)",
+  "type": "object",
+  "required": ["name", "type", "meta", "about", "remote"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "type": { "const": "remote" },
+    "dynamic": { "type": "object", "properties": { "tools": { "type": "boolean" } }, "additionalProperties": false },
+    "meta": {
+      "type": "object",
+      "required": ["category", "tags"],
+      "additionalProperties": false,
+      "properties": { "category": { "type": "string" }, "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 } }
+    },
+    "about": {
+      "type": "object",
+      "required": ["title", "description", "icon"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "remote": {
+      "type": "object",
+      "required": ["transport_type", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "transport_type": { "enum": ["streamable-http", "sse"] },
+        "url": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "oauth": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "secret", "env"],
+        "additionalProperties": false,
+        "properties": { "provider": { "type": "string" }, "secret": { "type": "string" }, "env": { "type": "string" } }
+      }
+    }
+  }
+}

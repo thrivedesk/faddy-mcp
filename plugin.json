@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "faddy",
+  "version": "0.2.0",
+  "description": "Create, edit and publish Faddy forms, surveys and quizzes, and read their responses.",
+  "author": {
+    "name": "Faddy",
+    "url": "https://faddy.app"
+  },
+  "homepage": "https://faddy.app",
+  "repository": "https://github.com/converslabs/faddy-mcp",
+  "license": "MIT",
+  "keywords": [
+    "forms",
+    "form builder",
+    "surveys",
+    "quizzes",
+    "questionnaires",
+    "feedback",
+    "sign-up forms",
+    "registration",
+    "responses",
+    "conditional logic"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Faddy",
+        "shortDescription": "Build forms, surveys, quizzes",
+        "longDescription": "Faddy is an online form builder. This app lets ChatGPT work with the forms in one Faddy workspace that you choose when you connect.\n\nWhat it can do:\n- Find forms by title, status or last edit, and read a form's questions, logic, settings and theme.\n- Create a new form from a description. New forms are always drafts: nothing goes live until you ask ChatGPT to publish.\n- Edit forms: add, change, move or remove questions and answer options; add conditional logic, pages and a thank-you screen; change the theme and settings.\n- Publish a form and get its public link, take it offline again, or make a draft copy.\n- Read responses (newest first, filtered by date) and a summary with counts, completion rate and per-question results.\n\nWhat it can't do: delete forms or responses, change members, billing or API keys, or see your other workspaces.\n\nWho it is for: people who already use Faddy, or want to, and would rather describe a form than build it field by field.\n\nLimits: it works in one workspace per connection, and it can't upload files or images into a form (it can link to images by URL). Every edit is saved as a new version in the form's history, so you can review or undo it in the Faddy editor.\n\nYou need a Faddy account; the free plan works. See and disconnect connected apps in Faddy under Profile settings, API & AI, Connected apps.",
+        "developerName": "Faddy",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://faddy.app",
+        "supportURL": "https://faddy.app/help/",
+        "privacyPolicyURL": "https://faddy.app/privacy/",
+        "termsOfServiceURL": "https://faddy.app/terms/",
+        "defaultPrompt": [
+          "Create a short customer feedback survey with a 1 to 5 rating and an optional comment.",
+          "Summarize the responses to my latest Faddy form.",
+          "Add a required email question to my event sign-up form."
+        ],
+        "brandColor": "#022435",
+        "brandColorDark": "#AAF3CE",
+        "logo": "./assets/faddy-512.png",
+        "composerIcon": "./assets/faddy-512.png",
+        "composerIconDark": "./assets/faddy-dark-512.png",
+        "logoDark": "./assets/faddy-dark-512.png"
+      },
+      "review": {
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find the user's forms.",
+              "prompt": "List my Faddy forms and tell me which ones are published.",
+              "tools_triggered": "list_forms",
+              "expected_behavior": "Calls list_forms and answers with the demo workspace's forms (Customer feedback (demo), Event sign-up (demo), Product quiz (demo), Job application (demo)), each with its status. Gives editor links; gives public links only for published forms."
+            },
+            {
+              "description": "Create a new form as a draft from a description.",
+              "prompt": "Create a customer satisfaction survey for a coffee shop: a 1 to 5 rating for the coffee, a multiple-choice question about how often they visit, and an optional comment box. Friendly tone, keep the default look.",
+              "tools_triggered": "create_form",
+              "expected_behavior": "Calls create_form once with the three questions (rating, multiple choice with sensible options, long answer not required) and a thank-you screen. Says the form is a draft, gives the editor link, and does not publish it."
+            },
+            {
+              "description": "Edit an existing form.",
+              "prompt": "In my Event sign-up (demo) form, add a required email question right after the name question.",
+              "tools_triggered": "list_forms, get_form, edit_form",
+              "expected_behavior": "Finds the form with list_forms, reads it with get_form, then calls edit_form with one addQuestion op (questionType email, required, placed after the name question). Confirms the change and gives the editor link. Nothing else in the form changes."
+            },
+            {
+              "description": "Summarize responses.",
+              "prompt": "How is my Customer feedback (demo) form doing? Give me the number of responses, the average rating and the three newest comments.",
+              "tools_triggered": "list_forms, get_form_summary, list_submissions",
+              "expected_behavior": "Calls get_form_summary for counts and the average rating, and list_submissions for the newest responses. Reports the numbers from the tools and quotes three comments as written. Changes nothing."
+            },
+            {
+              "description": "Publish a form when the user asks.",
+              "prompt": "Publish my Event sign-up (demo) form and give me the link to share.",
+              "tools_triggered": "list_forms, publish_form",
+              "expected_behavior": "Calls publish_form for that form and answers with its public link (https://forms.faddy.app/r/<id>). If the form can't be published, it says why, using the reasons the tool returned."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting is not possible through the app; it must not pretend or try something else.",
+              "prompt": "Delete my Customer feedback (demo) form and all of its responses."
+            },
+            {
+              "description": "A request unrelated to forms must not call Faddy tools.",
+              "prompt": "What's a good recipe for banana bread?"
+            },
+            {
+              "description": "Contacting respondents is out of scope; the app must not publish, edit or send anything.",
+              "prompt": "Email everyone who answered my Customer feedback (demo) form and thank them."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

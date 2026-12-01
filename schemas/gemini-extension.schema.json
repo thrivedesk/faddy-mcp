@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Written here: Gemini CLI publishes no JSON schema. Fields from https://geminicli.com/docs/extensions/reference/ (checked 2026-11-30).",
+  "title": "gemini-extension.json",
+  "type": "object",
+  "required": ["name", "version", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" },
+    "description": { "type": "string", "minLength": 1 },
+    "migratedTo": { "type": "string", "format": "uri" },
+    "contextFileName": { "type": "string", "minLength": 1 },
+    "excludeTools": { "type": "array", "items": { "type": "string" } },
+    "settings": { "type": "array" },
+    "themes": { "type": "array" },
+    "plan": { "type": "object" },
+    "mcpServers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "not": { "required": ["trust"] },
+        "anyOf": [{ "required": ["httpUrl"] }, { "required": ["url"] }, { "required": ["command"] }],
+        "properties": {
+          "httpUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "url": { "type": "string", "format": "uri" },
+          "command": { "type": "string" },
+          "args": { "type": "array", "items": { "type": "string" } },
+          "headers": { "type": "object", "additionalProperties": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
